@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Jira Releases</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+<h1>Jira Releases</h1>
+
+<table>
+    <tr>
+        <th>Key</th>
+        <th>Summary</th>
+        <th>Status</th>
+    </tr>
+
+    {% for issue in issues %}
+    <tr>
+        <td>{{ issue.key }}</td>
+        <td>{{ issue.fields.summary }}</td>
+        <td>{{ issue.fields.status.name }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
